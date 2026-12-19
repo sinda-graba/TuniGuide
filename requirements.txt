@@ -1,0 +1,32 @@
+# TuniGuide — Dépendances Python
+# Généré depuis l'environnement de développement (Python 3.11.9, Windows)
+#
+# Installation :
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+
+# Interface Web
+streamlit==1.68.0
+
+# LangChain — orchestration RAG
+langchain==1.7.0
+langchain-chroma==1.2.0
+langchain-groq==1.2.1
+langchain-huggingface==1.3.0
+langchain-text-splitters==1.2.0
+
+# Modèle d'embeddings
+sentence-transformers==6.3.0
+
+# Base vectorielle
+chromadb==1.5.9
+
+# Extraction PDF
+pymupdf==2.2
+
+# LLM Groq
+groq==1.7.0
+
+# Utilitaires
+python-dotenv==1.2.4

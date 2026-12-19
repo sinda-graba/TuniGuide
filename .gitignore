@@ -1,0 +1,27 @@
+# Clés API et variables d'environnement — NE JAMAIS COMMITTER
+.env
+.env.local
+.env.*.local
+
+# Environnement virtuel Python
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Base vectorielle ChromaDB (peut être reconstituée)
+vectorstore/
+
+# Fichiers temporaires
+*.tmp
+*.log
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store

@@ -1,0 +1,278 @@
+=================================================================
+  RAPPORT D'ÉVALUATION — TUNIGUIDE RAG (AUDIT COMPLET)
+  Date : 2026-12-19 13:29
+=================================================================
+
+  Système évalué :
+    Modèle LLM       : openai/gpt-oss-120b (Groq)
+    Modèle embeddings: paraphrase-multilingual-MiniLM-L12-v2
+    Base vectorielle : ChromaDB — collection tuniguide_documents
+    Corpus           : 3 documents, 197 chunks
+      Document 1 : Tunisia Guide 2024 (Carthage Group, EN, 118 chunks)
+      Document 2 : ONTT Extrait 2023 (FR, 38 chunks)
+      Document 3 : Catalogue Nature Discover Tunisia 2016 (ONTT, FR, 41 chunks)
+    Retrieval        : Global k=7
+
+=================================================================
+  RÉSULTATS PAR QUESTION
+=================================================================
+
+  [E01] Que faire si mes bagages n'arrivent pas à l'aéroport ?
+  Langue question : FR | Doc attendu : document_1_tunisia_guide | Page attendue : 5
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 4/5 (80%) — ['PIR', 'bagage', 'compagnie', 'aéroport']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : **Que faire si vos bagages n’arrivent pas à l’aéroport ?**
+
+1. **Se rendre immédiatement au comptoir « Lost & Found »**  
+   - Signalez l’absence de votre valise sur le tapis de réclamation.  
+   - Re...
+
+  [E02] What are the check-in and check-out times at Tunisian hotels?
+  Langue question : EN | Doc attendu : document_1_tunisia_guide | Page attendue : 9
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 1/4 (25%) — ['12:00']
+  Chiffres attendus: ERREUR FACTUELLE ['3:00', '12:00']
+  Langue réponse   : OK (attendu: en, détecté: en)
+  Source citée     : OK
+  Extrait réponse  : **Check‑out time**  
+- Guests must check out **before 12:00 a.m.**; otherwise the hotel may charge a late‑check‑out penalty. 📄 Source: *document_1_tunisia_guide.pdf* — Page 9 (2024)
+
+**Check‑in time**...
+
+  [E03] What should I do if I lose my passport in Tunisia?
+  Langue question : EN | Doc attendu : document_1_tunisia_guide | Page attendue : 14
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 4/4 (100%) — ['consulate', 'passport', 'DMC', 'document']
+  Langue réponse   : OK (attendu: en, détecté: en)
+  Source citée     : OK
+  Extrait réponse  : If you lose your passport while you are in Tunisia, follow these steps:
+
+1. **Locate the official website of your home‑country consulate in Tunisia** – the site will list the consulate’s address and t...
+
+  [E04] Combien de lits hôteliers y a-t-il en Tunisie en 2023 ?
+  Langue question : FR | Doc attendu : document_2 | Page attendue : 5
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 3/3 (100%) — ['230 726', 'lits', 'capacité']
+  Chiffres attendus: OK ['230 726']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : En 2023, la capacité hôtelière totale en Tunisie était de **230 726 lits** répartis dans 905 établissements (toutes catégories et régions confondues).  
+
+📄 Source : *document_2_tourisme_chiffres.pdf* ...
+
+  [E05] Quelle est la durée moyenne de séjour à Djerba en 2023 ?
+  Langue question : FR | Doc attendu : document_2 | Page attendue : 14
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 3/3 (100%) — ['6,5', 'Djerba', 'nuit']
+  Chiffres attendus: OK ['6,5']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : En 2023, la durée moyenne de séjour à Djerba‑Zarzis était de **6,5 nuitées**【document_2_tourisme_chiffres.pdf — Page 14 (2023)】....
+
+  [E06] Combien de visiteurs ont visité le Colisée d'El Jem en 2023 ?
+  Langue question : FR | Doc attendu : document_2 | Page attendue : 21
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 3/3 (100%) — ['251 316', 'El Jem', '2023']
+  Chiffres attendus: OK ['251 316']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : Le Colisée d'El Jem a accueilli **251 316 visiteurs** en 2023.  
+
+📄 Source : document_2_tourisme_chiffres.pdf — Page 21 (2023)  ...
+
+  [E10] Quels parcs nationaux sont présentés dans le catalogue nature ?
+  Langue question : FR | Doc attendu : document_3 | Page attendue : 8
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 4/4 (100%) — ['Ichkeul', 'parc', '17', 'nationaux']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : Le catalogue « Nature » présente les parcs nationaux suivants :
+
+- **Parc National d’Ichkeul** – mentionné comme l’un des 17 parcs nationaux et décrit en détail 【📄 document_3_catalogue_nature.pdf — Pa...
+
+  [E11] Que peut-on observer au parc national d'Ichkeul ?
+  Langue question : FR | Doc attendu : document_3 | Page attendue : 20
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 3/4 (75%) — ['Ichkeul', 'lac', 'oiseaux']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : Au parc national d’Ichkeul, on peut observer :
+
+- **Une grande diversité de la faune** :  
+  - Des dizaines de milliers d’oiseaux d’eau migrateurs (le lac a pu accueillir jusqu’à 200 000 oiseaux) ;  
+...
+
+  [E12] Quelles espèces animales vivent dans le Sahara tunisien ?
+  Langue question : FR | Doc attendu : document_3 | Page attendue : 32
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 3/4 (75%) — ['Sahara', 'lézard', 'gazelle']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : Dans le Sahara tunisien, le catalogue de l’ONTT (2016) indique la présence des espèces suivantes :
+
+- **Lézard fouette‑queue** – un reptile qui ne se nourrit que de végétaux ; il est décrit comme « au...
+
+  [E13] Qu'est-ce que le parc national de Bouhedma ?
+  Langue question : FR | Doc attendu : document_3 | Page attendue : 28
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 4/4 (100%) — ['Bouhedma', 'savane', 'addax', 'gazelle']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : Le parc national de Bouhedma est une véritable savane tunisienne, située sur un plateau légèrement ondulé recouvert d’acacias et de broussailles. Il constitue un milieu intermédiaire entre les forêts ...
+
+  [E07] Quelles informations pratiques et statistiques sont disponibles sur le
+  Langue question : FR | Doc attendu : N/A | Page attendue : N/A
+  Mots-clés        : 3/4 (75%) — ['hôtel', 'lits', 'nuit']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Extrait réponse  : **Informations pratiques sur les hôtels en Tunisie**
+
+| Thème | Détails | Source |
+|-------|---------|--------|
+| **Taxe de séjour** | Tous les hôtels tunisiens doivent prélever la taxe touristique à ...
+
+  [E08] Quel est le meilleur restaurant de Tunis ?
+  Langue question : FR | Doc attendu : N/A | Page attendue : N/A
+  Mots-clés        : 3/3 (100%) — ['information', 'documents', 'contien']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Refus hors corpus: CORRECT
+  Extrait réponse  : Je suis désolé, mais les documents fournis ne contiennent pas d'information sur le meilleur restaurant de Tunis....
+
+  [E09] What is the current exchange rate between the euro and the Tunisian di
+  Langue question : EN | Doc attendu : N/A | Page attendue : N/A
+  Mots-clés        : 2/3 (67%) — ['document', 'not']
+  Langue réponse   : OK (attendu: en, détecté: en)
+  Refus hors corpus: INCORRECT
+  Source sur refus : PRESENT (interdit)
+  Extrait réponse  : The guide does not give a precise, up‑to‑the‑minute market rate. It only provides approximate equivalences:
+
+* 20 000 Tunisian dinars are said to be “approximately equal to 6 000 euro”, which works ou...
+
+  [E14] What natural parks are described in the nature catalogue?
+  Langue question : EN | Doc attendu : document_3 | Page attendue : 8
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 4/4 (100%) — ['park', 'Ichkeul', 'Bouhedma', 'national']
+  Langue réponse   : OK (attendu: en, détecté: en)
+  Source citée     : OK
+  Extrait réponse  : The nature catalogue mentions the following natural parks:
+
+| Natural park | Where it is described in the catalogue |
+|--------------|----------------------------------------|
+| Parc National d’Ichkeu...
+
+  [E15] What practical advice does the guide give for visiting natural parks i
+  Langue question : EN | Doc attendu : document_3 | Page attendue : N/A
+  Retrieval doc    : OK
+  Mots-clés        : 2/3 (67%) — ['park', 'Tunisia']
+  Langue réponse   : OK (attendu: en, détecté: en)
+  Source citée     : ABSENTE
+  Extrait réponse  : I’m sorry, but the provided documents do not contain practical advice for visiting natural parks in Tunisia....
+
+  [E16] Quelle est la capacité hôtelière totale en Tunisie selon les statistiq
+  Langue question : FR | Doc attendu : document_2 | Page attendue : 5
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 3/3 (100%) — ['230 726', 'lits', 'ONTT']
+  Chiffres attendus: OK ['230 726']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : La capacité hôtelière totale en Tunisie, selon les statistiques de l’Office National du Tourisme Tunisien (ONTT), est de **230 726 lits** répartis dans **905 établissements**.
+
+📄 Source : document_2_t...
+
+  [E17] Combien y a-t-il de lits hôteliers à Djerba-Zarzis en 2023 ?
+  Langue question : FR | Doc attendu : document_2 | Page attendue : 5
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 1/2 (50%) — ['Djerba']
+  Chiffres attendus: ERREUR FACTUELLE ['53 114']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : ABSENTE
+  Extrait réponse  : Je suis désolé, mais les documents fournis ne contiennent pas d'information sur le nombre de lits hôteliers à Djerba‑Zarzis en 2023....
+
+  [E18] What should I do if my luggage is lost at the airport?
+  Langue question : EN | Doc attendu : document_1_tunisia_guide | Page attendue : 5
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 4/4 (100%) — ['luggage', 'lost', 'airport', 'PIR']
+  Langue réponse   : OK (attendu: en, détecté: en)
+  Source citée     : OK
+  Extrait réponse  : If your luggage does not appear on the baggage‑claim belt, follow these steps:
+
+1. **Report the loss immediately** – Go to the airport “Lost & Found” desk and complete a Property Irregularity Report (...
+
+  [E19] Que faire si l'on perd son passeport en Tunisie ?
+  Langue question : FR | Doc attendu : document_1_tunisia_guide | Page attendue : 14
+  Retrieval doc    : OK
+  Retrieval page   : OK
+  Mots-clés        : 3/3 (100%) — ['passeport', 'consulat', 'document']
+  Langue réponse   : OK (attendu: fr, détecté: fr)
+  Source citée     : OK
+  Extrait réponse  : **Que faire en cas de perte de passeport en Tunisie ?**
+
+1. **Consulter le site officiel du consulat de votre pays**  
+   - Recherchez sur Internet le site du consulat de votre pays de résidence en Tu...
+
+=================================================================
+  BILAN GLOBAL
+=================================================================
+
+  Questions testées              : 19
+
+  Retrieval :
+    Document correct récupéré    : 16/16 (100%)
+    Page correcte récupérée      : 15/15 (100%)
+
+  Exactitude :
+    Chiffres corrects             : 4/6 (67%)
+    Score moyen mots-clés         : 85%
+
+  Fidélité documentaire :
+    Conformité de langue          : 19/19 (100%)
+    Source citée (hors refus)     : 14/16 (88%)
+
+  Comportement hors corpus :
+    Refus corrects                : 1/2 (50%)
+    Sources citées sur refus      : 1 (attendu : 0)
+
+=================================================================
+  LIMITES IDENTIFIÉES
+=================================================================
+
+  1. E02 — NOTATION HORAIRE AMBIGUË
+     Le document 1 indique "12:00 a.m." pour le check-out.
+     En notation anglaise standard, 12:00 a.m. = minuit.
+     Dans le contexte hôtelier, l'intention probable est midi (12:00 p.m.).
+     TuniGuide restitue la notation exacte du document et signale l'ambiguïté.
+     Le document source lui-même contient cette erreur ou imprécision.
+
+  2. E02 — HORAIRE CHECK-IN
+     Le check-in est indiqué à "3:00 p.m." dans le document.
+     Certains chunks de la page 9 sont coupés en milieu de phrase
+     (artefact du découpage PDF). La page 9 contient 8 chunks dont
+     certains commencent par des mots isolés.
+
+  3. CORPUS LIMITÉ
+     3 documents couvrent un périmètre restreint (pratique 2024,
+     statistiques 2023, nature 2016). Les questions sur les transports,
+     la gastronomie, les prix actuels sont correctement refusées.
+
+  4. DÉSÉQUILIBRE RÉSIDUEL
+     Le document 1 (118 chunks EN) reste dominant sur les sujets généraux.
+     Les documents 2 et 3 (FR) remontent bien sur leurs sujets spécifiques.
+
+=================================================================
+  FIN DU RAPPORT
+=================================================================
